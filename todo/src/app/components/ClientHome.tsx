@@ -64,13 +64,15 @@ export default function HomeClient() {
   }
 
   async function handleDelete(id: number) {
-    const keep = todos;
-    setTodos((prev) => prev.filter((t) => t.id !== id));
-    try {
-      await api.deleteTodo(id);
-    } catch {
-      setTodos(keep);
-      alert("Failed to delete");
+    if (window.confirm("Are you sure you want to delete this task?")) {
+      const keep = todos;
+      setTodos((prev) => prev.filter((t) => t.id !== id));
+      try {
+        await api.deleteTodo(id);
+      } catch {
+        setTodos(keep);
+        alert("Failed to delete");
+      }
     }
   }
 
